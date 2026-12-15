@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="description" content="Your personal creative workspace">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>ICONIC CREATOR STUDIO</title>
+<style>
+:root{--bg:#0d0d0f;--panel:#18181c;--panel2:#222226;--gold:#d8b45a;--gold2:#f0d58c;--muted:#a5a5ad;--line:#34343a;--white:#f7f5ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#292316 0,#0d0d0f 38%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#101012ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;gap:12px}
+.brandmark{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:22px}
+.brand{font-weight:850;letter-spacing:1.2px;font-size:14px}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-top:2px}
+main{max-width:900px;margin:auto;padding:20px 15px 90px}.hero{padding:23px 18px;border:1px solid #6a562b;border-radius:20px;background:linear-gradient(135deg,#282116,#171719 65%);margin-bottom:20px}
+.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:2px;font-weight:700}.hero h1{font-size:26px;line-height:1.15;margin:8px 0}.hero p{color:#c6c0b2;margin:0;line-height:1.5}
+.section-title{font-size:17px;margin:23px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.tile{min-height:112px;text-align:left;color:var(--white);cursor:pointer}.tile:active,.btn:active{transform:scale(.98)}
+.tile .ico{font-size:25px;color:var(--gold);display:block;margin-bottom:9px}.tile b{display:block;font-size:14px}.tile span{font-size:12px;color:var(--muted)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.btn{background:var(--gold);color:#17130a;border:0;border-radius:11px;padding:11px 15px;font-weight:750}.btn.secondary{background:#2b2924;color:var(--gold2);border:1px solid #66552e}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--white)}
+.field{width:100%;background:#101013;border:1px solid var(--line);border-radius:10px;color:var(--white);padding:12px;margin:7px 0 13px}.field:focus{outline:1px solid var(--gold)}label{font-size:12px;color:var(--gold2);font-weight:650}
+textarea.field{min-height:125px;resize:vertical}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.view{display:none}.view.active{display:block}.back{color:var(--gold2);background:none;border:0;padding:5px 0 15px;font-weight:700}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}.output{white-space:pre-wrap;background:#101013;border:1px solid var(--line);padding:13px;border-radius:11px;min-height:45px;margin:12px 0;overflow-wrap:anywhere}
+.project{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}.project:last-child{border:0}
+canvas{width:100%;border-radius:12px;background:#252525;border:1px solid var(--line);margin:8px 0}
+.preview{width:100%;max-height:330px;object-fit:contain;background:#090909;border-radius:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111114f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:11px}nav b{display:block;font-size:19px;color:var(--gold);margin-bottom:2px}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div class="brandmark">✦</div><div class="brand">ICONIC CREATOR STUDIO<small>CREATE · EDIT · INSPIRE</small></div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="eyebrow">YOUR PERSONAL CREATIVE WORKSPACE</div><h1>Bring your ideas to life.</h1><p>Create concepts, prepare content, design thumbnails and organize your creative projects — all in one place.</p></div>
+ <div class="section-title">Creative tools</div>
+ <div class="grid">
+  <button class="tile" onclick="show('image')"><span class="ico">▧</span><b>Thumbnail & Image Studio</b><span>Design and export graphics</span></button>
+  <button class="tile" onclick="show('prompts')"><span class="ico">✧</span><b>AI Prompt Studio</b><span>Prepare image and video prompts</span></button>
+  <button class="tile" onclick="show('script')"><span class="ico">▤</span><b>Script & Story Studio</b><span>Write documentaries and stories</span></button>
+  <button class="tile" onclick="show('subtitles')"><span class="ico">CC</span><b>Subtitle Maker</b><span>Format captions from text</span></button>
+  <button class="tile" onclick="show('media')"><span class="ico">▶</span><b>Media Workspace</b><span>Preview your photos and videos</span></button>
+  <button class="tile" onclick="show('projects')"><span class="ico">▣</span><b>My Projects</b><span>Save and reopen your work</span></button>
+ </div>
+ <div class="section-title">Quick note</div><div class="panel muted">This first version includes working creative utilities. AI image/video generation requires connecting an external provider; free providers may have their own usage limits. Your saved text projects are stored in this browser on this device.</div>
+</section>
+
+<section id="prompts" class="view">
+ <button class="back" onclick="show('home')">← Home</button><h2>AI Prompt Studio</h2><p class="muted">Build detailed prompts to use with an AI image or video generator.</p>
+ <label>What are you creating?</label><select id="ptype" class="field"><option>Image</option><option>Video</option><option>Documentary scene</option><option>Cartoon scene</option><option>YouTube thumbnail</option></select>
+ <label>Describe your idea</label><textarea id="idea" class="field" placeholder="Example: A cinematic historical scene showing American soldiers moving through a dense Vietnamese jungle..."></textarea>
+ <label>Visual style</label><select id="style" class="field"><option>Cinematic, realistic, professional</option><option>High-quality 3D family animation</option><option>Documentary archival realism</option><option>Modern music video aesthetic</option><option>Photorealistic, natural lighting</option></select>
+ <label>Aspect ratio</label><select id="ratio" class="field"><option>16:9 landscape</option><option>9:16 vertical</option><option>1:1 square</option><option>4:5 portrait</option></select>
+ <button class="btn" onclick="makePrompt()">Build my prompt</button><div id="promptout" class="output">Your finished prompt will appear here.</div><button class="btn secondary" onclick="copyText('promptout')">Copy prompt</button><button class="btn ghost" onclick="saveText('AI Prompt', 'promptout')">Save project</button>
+</section>
+
+<section id="script" class="view">
+ <button class="back" onclick="show('home')">← Home</button><h2>Script & Story Studio</h2><p class="muted">Draft narration, video scripts, scenes and descriptions.</p>
+ <label>Project title</label><input id="sTitle" class="field" placeholder="e.g. The Vietnam War documentary">
+ <label>Script or story</label><textarea id="scriptText" class="field" style="min-height:260px" placeholder="Write or paste your script here..."></textarea>
+ <div class="row"><button class="btn" onclick="saveScript()">Save script</button><button class="btn secondary" onclick="copyValue('scriptText')">Copy text</button></div>
+</section>
+
+<section id="subtitles" class="view">
+ <button class="back" onclick="show('home')">← Home</button><h2>Subtitle Maker</h2><p class="muted">Split a narration into readable caption lines. This formats text; it does not automatically transcribe audio or synchronize captions to speech.</p>
+ <label>Paste your narration or lyrics</label><textarea id="subText" class="field" placeholder="Paste your words here..."></textarea>
+ <label>Words per caption line</label><select id="words" class="field"><option>6</option><option selected>8</option><option>10</option><option>12</option></select>
+ <button class="btn" onclick="formatSubs()">Format subtitles</button><div id="subsout" class="output"></div><button class="btn secondary" onclick="downloadSubs()">Download .srt</button><button class="btn ghost" onclick="copyText('subsout')">Copy captions</button>
+</section>
+
+<section id="image" class="view">
+ <button class="back" onclick="show('home')">← Home</button><h2>Thumbnail & Image Studio</h2><p class="muted">Upload a picture, add a headline and export a simple 16:9 thumbnail.</p>
+ <label>Choose a photo</label><input id="photo" class="field" type="file" accept="image/*">
+ <label>Headline</label><input id="headline" class="field" placeholder="YOUR VIDEO TITLE">
+ <label>Small text (optional)</label><input id="subhead" class="field" placeholder="ICONIC HUB">
+ <button class="btn" onclick="drawThumb()">Create thumbnail</button>
+ <canvas id="thumb" width="1280" height="720"></canvas>
+ <button class="btn secondary" onclick="downloadThumb()">Download PNG</button>
+ <p class="muted">Tip: use a clear photo and a short headline. Text is drawn over the lower part of the image.</p>
+</section>
+
+<section id="media" class="view">
+ <button class="back" onclick="show('home')">← Home</button><h2>Media Workspace</h2><p class="muted">Select a photo or video from your phone to preview it here.</p>
+ <input id="mediafile" type="file" class="field" accept="image/*,video/*">
+ <div id="mediaview" class="panel muted">Your selected media preview will appear here.</div>
+</section>
+
+<section id="projects" class="view">
+ <button class="back" onclick="show('home')">← Home</button><h2>My Projects</h2><p class="muted">Projects are saved locally in this browser on this phone. Export important work as a backup.</p>
+ <div id="projectlist" class="panel">No saved projects yet.</div>
+ <button class="btn secondary" onclick="exportProjects()">Export project backup</button>
+ <label style="display:block;margin-top:15px">Import backup</label><input type="file" class="field" accept="application/json" onchange="importProjects(event)">
+</section>
+</main>
+<nav><button onclick="show('home')"><b>⌂</b>Home</button><button onclick="show('prompts')"><b>✧</b>Prompts</button><button onclick="show('image')"><b>▧</b>Images</button><button onclick="show('projects')"><b>▣</b>Projects</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');if(id==='projects')renderProjects();window.scrollTo(0,0)}
+function makePrompt(){let t=$('ptype').value,idea=$('idea').value.trim(),style=$('style').value,ratio=$('ratio').value;if(!idea){alert('Describe your idea first.');return}let p=`Create a ${t.toLowerCase()} with this concept: ${idea}.\\nVisual direction: ${style}.\\nComposition: clear subject, strong visual storytelling, carefully controlled lighting, rich detail, professional production quality.\\nFormat: ${ratio}.\\nAvoid distorted faces, extra limbs, unreadable text, watermarks and logos unless specifically requested.`;$('promptout').textContent=p}
+function copyText(id){navigator.clipboard?.writeText($(id).textContent).then(()=>alert('Copied.')).catch(()=>alert('Copy is not available in this browser.'))}
+function copyValue(id){navigator.clipboard?.writeText($(id).value).then(()=>alert('Copied.')).catch(()=>alert('Copy is not available.'))}
+function saveText(title,id){saveProject(title,$(id).textContent)}
+function saveScript(){let title=$('sTitle').value.trim()||'Untitled script';if(!$('scriptText').value.trim()){alert('Write your script first.');return}saveProject(title,$('scriptText').value);alert('Script saved to My Projects.')}
+function getProjects(){try{return JSON.parse(localStorage.getItem('ics_projects')||'[]')}catch(e){return []}}
+function saveProject(title,content){let a=getProjects();a.unshift({id:Date.now(),title,content,date:new Date().toLocaleString()});localStorage.setItem('ics_projects',JSON.stringify(a));alert('Project saved. Open My Projects to view it.')}
+function renderProjects(){let a=getProjects();$('projectlist').innerHTML=a.length?'': 'No saved projects yet.';a.forEach(p=>{let d=document.createElement('div');d.className='project';let info=document.createElement('div');let b=document.createElement('b');b.textContent=p.title;let sm=document.createElement('div');sm.className='muted';sm.textContent=p.date;info.append(b,sm);let r=document.createElement('div');let open=document.createElement('button');open.className='btn secondary';open.textContent='Open';open.onclick=()=>{let w=window.open('','_blank');if(w){w.document.write('<pre style="white-space:pre-wrap;font:16px sans-serif;padding:20px"></pre>');w.document.querySelector('pre').textContent=p.content}};let del=document.createElement('button');del.className='btn ghost';del.textContent='Delete';del.onclick=()=>{localStorage.setItem('ics_projects',JSON.stringify(getProjects().filter(x=>x.id!==p.id)));renderProjects()};r.append(open,del);d.append(info,r);$('projectlist').append(d)})}
+function formatSubs(){let words=$('subText').value.trim().split(/\s+/).filter(Boolean),n=+$('words').value;if(!words.length){alert('Paste some text first.');return}let chunks=[];for(let i=0;i<words.length;i+=n)chunks.push(words.slice(i,i+n).join(' '));$('subsout').textContent=chunks.map((x,i)=>`${i+1}\\n${srtTime(i*2)} --> ${srtTime((i+1)*2)}\\n${x}`).join('\\n\\n')}
+function srtTime(s){let h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),sec=String(s%60).padStart(2,'0');return `${h}:${m}:${sec},000`}
+function downloadSubs(){let txt=$('subsout').textContent;if(!txt){alert('Format captions first.');return}download('captions.srt',txt,'text/plain')}
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+let loadedPhoto=null;
+$('photo').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let im=new Image();im.onload=()=>{loadedPhoto=im;drawThumb()};im.src=URL.createObjectURL(f)});
+function drawThumb(){let c=$('thumb'),ctx=c.getContext('2d');ctx.fillStyle='#181818';ctx.fillRect(0,0,c.width,c.height);if(loadedPhoto){let scale=Math.max(c.width/loadedPhoto.width,c.height/loadedPhoto.height),w=loadedPhoto.width*scale,h=loadedPhoto.height*scale;ctx.drawImage(loadedPhoto,(c.width-w)/2,(c.height-h)/2,w,h)}else{ctx.fillStyle='#4b3b1d';ctx.fillRect(0,0,c.width,c.height)}let g=ctx.createLinearGradient(0,300,0,720);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.88)');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);ctx.fillStyle='#f0d58c';ctx.font='bold 30px Arial';ctx.fillText(($('subhead').value||'ICONIC HUB').toUpperCase(),70,590);ctx.fillStyle='white';ctx.font='bold 64px Arial';let words=($('headline').value||'YOUR VIDEO TITLE').toUpperCase().split(' '),line='',y=660;for(let word of words){let test=line?line+' '+word:word;if(ctx.measureText(test).width>1120){ctx.fillText(line,70,y);line=word;y-=72}else line=test}if(line)ctx.fillText(line,70,y)}
+function downloadThumb(){drawThumb();$('thumb').toBlob(b=>{let u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='iconic-thumbnail.png';a.click();URL.revokeObjectURL(u)})}
+$('mediafile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);$('mediaview').innerHTML='';let el=f.type.startsWith('video/')?document.createElement('video'):document.createElement('img');el.src=u;el.className='preview';if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true} $('mediaview').append(el);let p=document.createElement('p');p.className='muted';p.textContent=f.name;$('mediaview').append(p)});
+function exportProjects(){let a=getProjects();download('iconic-creator-projects.json',JSON.stringify(a,null,2),'application/json')}
+function importProjects(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;localStorage.setItem('ics_projects',JSON.stringify([...a,...getProjects()]));renderProjects();alert('Backup imported.')}catch(x){alert('That backup file could not be read.')}};r.readAsText(f)}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
