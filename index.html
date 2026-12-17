@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#111111"><meta name="description" content="Your personal creative workspace">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <title>ICONIC CREATOR STUDIO</title>
+<script src="https://js.puter.com/v2/"></script>
 <style>
 :root{--bg:#0d0d0f;--panel:#18181c;--panel2:#222226;--gold:#d8b45a;--gold2:#f0d58c;--muted:#a5a5ad;--line:#34343a;--white:#f7f5ef}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#292316 0,#0d0d0f 38%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -24,6 +25,7 @@ textarea.field{min-height:125px;resize:vertical}.row{display:flex;gap:9px;flex-w
 .project{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}.project:last-child{border:0}
 canvas{width:100%;border-radius:12px;background:#252525;border:1px solid var(--line);margin:8px 0}
 .preview{width:100%;max-height:330px;object-fit:contain;background:#090909;border-radius:12px}
+.result-image,.result-video{width:100%;max-height:520px;object-fit:contain;background:#080808;border:1px solid var(--line);border-radius:14px;margin:10px 0}.status{padding:11px;border-radius:10px;background:#24221c;color:var(--gold2);font-size:13px;margin:10px 0}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery img,.gallery video{width:100%;border-radius:10px;background:#080808}.gallery-item{background:#202024;padding:8px;border-radius:12px;min-width:0}
 nav{position:fixed;bottom:0;left:0;right:0;background:#111114f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
 nav button{background:none;border:0;color:var(--muted);font-size:11px}nav b{display:block;font-size:19px;color:var(--gold);margin-bottom:2px}
 hr{border:0;border-top:1px solid var(--line);margin:17px 0}
@@ -37,14 +39,17 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
  <div class="hero"><div class="eyebrow">YOUR PERSONAL CREATIVE WORKSPACE</div><h1>Bring your ideas to life.</h1><p>Create concepts, prepare content, design thumbnails and organize your creative projects — all in one place.</p></div>
  <div class="section-title">Creative tools</div>
  <div class="grid">
-  <button class="tile" onclick="show('image')"><span class="ico">▧</span><b>Thumbnail & Image Studio</b><span>Design and export graphics</span></button>
+  <button class="tile" onclick="show('generator')"><span class="ico">✦</span><b>AI Image Generator</b><span>Generate images from text</span></button>
+  <button class="tile" onclick="show('videoGen')"><span class="ico">▶</span><b>AI Video Generator</b><span>Create short AI video clips</span></button>
+  <button class="tile" onclick="show('gallery')"><span class="ico">▦</span><b>My Creations</b><span>View saved generated media</span></button>
+  <button class="tile" onclick="show('image')"><span class="ico">▧</span><b>Thumbnail Studio</b><span>Design and export graphics</span></button>
   <button class="tile" onclick="show('prompts')"><span class="ico">✧</span><b>AI Prompt Studio</b><span>Prepare image and video prompts</span></button>
   <button class="tile" onclick="show('script')"><span class="ico">▤</span><b>Script & Story Studio</b><span>Write documentaries and stories</span></button>
   <button class="tile" onclick="show('subtitles')"><span class="ico">CC</span><b>Subtitle Maker</b><span>Format captions from text</span></button>
   <button class="tile" onclick="show('media')"><span class="ico">▶</span><b>Media Workspace</b><span>Preview your photos and videos</span></button>
   <button class="tile" onclick="show('projects')"><span class="ico">▣</span><b>My Projects</b><span>Save and reopen your work</span></button>
  </div>
- <div class="section-title">Quick note</div><div class="panel muted">This first version includes working creative utilities. AI image/video generation requires connecting an external provider; free providers may have their own usage limits. Your saved text projects are stored in this browser on this device.</div>
+ <div class="section-title">Quick note</div><div class="panel muted">Version 2 connects AI image and video generation through Puter.js. You may be asked to sign in and approve usage. The provider sets model availability, prices and limits; this app cannot promise unlimited free generation. Text projects and your gallery list are stored in this browser on this device.</div>
 </section>
 
 <section id="prompts" class="view">
@@ -54,6 +59,24 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
  <label>Visual style</label><select id="style" class="field"><option>Cinematic, realistic, professional</option><option>High-quality 3D family animation</option><option>Documentary archival realism</option><option>Modern music video aesthetic</option><option>Photorealistic, natural lighting</option></select>
  <label>Aspect ratio</label><select id="ratio" class="field"><option>16:9 landscape</option><option>9:16 vertical</option><option>1:1 square</option><option>4:5 portrait</option></select>
  <button class="btn" onclick="makePrompt()">Build my prompt</button><div id="promptout" class="output">Your finished prompt will appear here.</div><button class="btn secondary" onclick="copyText('promptout')">Copy prompt</button><button class="btn ghost" onclick="saveText('AI Prompt', 'promptout')">Save project</button>
+</section>
+
+
+<section id="generator" class="view">
+ <button class="back" onclick="show('home')">← Home</button><h2>AI Image Generator</h2><p class="muted">Describe the image you want. The generator connects to Puter AI; sign-in or usage approval may be requested.</p>
+ <label>Image description</label><textarea id="imgPrompt" class="field" placeholder="Example: A beautiful cinematic 3D cartoon scene of Mael, a 7-year-old African boy wearing a plain yellow T-shirt, blue shorts and red sneakers, standing beside a friendly baby lion..."></textarea>
+ <label>Aspect ratio</label><select id="imgRatio" class="field"><option value="1:1">Square (1:1)</option><option value="16:9" selected>Landscape (16:9)</option><option value="9:16">Vertical (9:16)</option><option value="4:5">Portrait (4:5)</option></select>
+ <label>Mode</label><select id="imgMode" class="field"><option value="test">Free sample test (does not create your prompt)</option><option value="real" selected>Generate my image (provider usage may apply)</option></select>
+ <button class="btn" id="genImageBtn" onclick="generateImage()">✦ Generate Image</button><div id="imgStatus" class="status">Ready when you are.</div><div id="imgResult"></div>
+</section>
+<section id="videoGen" class="view">
+ <button class="back" onclick="show('home')">← Home</button><h2>AI Video Generator</h2><p class="muted">Generate a short video from a text prompt. Video models may cost more and availability depends on the provider.</p>
+ <label>Describe your video scene</label><textarea id="vidPrompt" class="field" placeholder="A cinematic camera move around a happy cartoon boy and a baby lion playing in a sunny green garden..."></textarea>
+ <label>Mode</label><select id="vidMode" class="field"><option value="test">Free sample test (does not create your prompt)</option><option value="real" selected>Generate my video (provider usage may apply)</option></select>
+ <button class="btn" id="genVideoBtn" onclick="generateVideo()">▶ Generate Video</button><div id="vidStatus" class="status">Ready when you are.</div><div id="vidResult"></div>
+</section>
+<section id="gallery" class="view">
+ <button class="back" onclick="show('home')">← Home</button><h2>My Creations</h2><p class="muted">Generated items saved in this browser. Download your work because provider preview links may expire.</p><div id="galleryItems" class="gallery"></div><button class="btn ghost" onclick="clearGallery()">Clear gallery list</button>
 </section>
 
 <section id="script" class="view">
@@ -97,7 +120,7 @@ hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 <nav><button onclick="show('home')"><b>⌂</b>Home</button><button onclick="show('prompts')"><b>✧</b>Prompts</button><button onclick="show('image')"><b>▧</b>Images</button><button onclick="show('projects')"><b>▣</b>Projects</button></nav>
 <script>
 const $=id=>document.getElementById(id);
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');if(id==='projects')renderProjects();window.scrollTo(0,0)}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');if(id==='projects')renderProjects();if(id==='gallery')renderGallery();window.scrollTo(0,0)}
 function makePrompt(){let t=$('ptype').value,idea=$('idea').value.trim(),style=$('style').value,ratio=$('ratio').value;if(!idea){alert('Describe your idea first.');return}let p=`Create a ${t.toLowerCase()} with this concept: ${idea}.\\nVisual direction: ${style}.\\nComposition: clear subject, strong visual storytelling, carefully controlled lighting, rich detail, professional production quality.\\nFormat: ${ratio}.\\nAvoid distorted faces, extra limbs, unreadable text, watermarks and logos unless specifically requested.`;$('promptout').textContent=p}
 function copyText(id){navigator.clipboard?.writeText($(id).textContent).then(()=>alert('Copied.')).catch(()=>alert('Copy is not available in this browser.'))}
 function copyValue(id){navigator.clipboard?.writeText($(id).value).then(()=>alert('Copied.')).catch(()=>alert('Copy is not available.'))}
@@ -117,6 +140,15 @@ function downloadThumb(){drawThumb();$('thumb').toBlob(b=>{let u=URL.createObjec
 $('mediafile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let u=URL.createObjectURL(f);$('mediaview').innerHTML='';let el=f.type.startsWith('video/')?document.createElement('video'):document.createElement('img');el.src=u;el.className='preview';if(el.tagName==='VIDEO'){el.controls=true;el.playsInline=true} $('mediaview').append(el);let p=document.createElement('p');p.className='muted';p.textContent=f.name;$('mediaview').append(p)});
 function exportProjects(){let a=getProjects();download('iconic-creator-projects.json',JSON.stringify(a,null,2),'application/json')}
 function importProjects(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;localStorage.setItem('ics_projects',JSON.stringify([...a,...getProjects()]));renderProjects();alert('Backup imported.')}catch(x){alert('That backup file could not be read.')}};r.readAsText(f)}
+
+function getGallery(){try{return JSON.parse(localStorage.getItem('ics_gallery')||'[]')}catch(e){return []}}
+function saveGallery(item){let a=getGallery();a.unshift(item);localStorage.setItem('ics_gallery',JSON.stringify(a.slice(0,30)))}
+function renderGallery(){let box=$('galleryItems');box.innerHTML='';let a=getGallery();if(!a.length){box.textContent='No generated media saved yet.';return}a.forEach((x,i)=>{let d=document.createElement('div');d.className='gallery-item';let el=document.createElement(x.type==='video'?'video':'img');el.src=x.url;if(x.type==='video'){el.controls=true;el.playsInline=true}else el.alt=x.prompt;let cap=document.createElement('div');cap.className='muted';cap.textContent=x.prompt.slice(0,90);let link=document.createElement('a');link.href=x.url;link.download=`iconic-creation-${i+1}.${x.type==='video'?'mp4':'png'}`;link.textContent='Download';link.style.color='var(--gold2)';d.append(el,cap,link);box.append(d)})}
+function clearGallery(){if(confirm('Clear the saved gallery list? This does not delete files already downloaded.')){localStorage.removeItem('ics_gallery');renderGallery()}}
+function ratioValue(v){return v==='9:16'?{w:9,h:16}:v==='16:9'?{w:16,h:9}:v==='4:5'?{w:4,h:5}:{w:1,h:1}}
+async function generateImage(){let prompt=$('imgPrompt').value.trim();if(!prompt){alert('Describe the image first.');return}let btn=$('genImageBtn'),status=$('imgStatus'),out=$('imgResult');if(!window.puter||!puter.ai){status.textContent='AI service did not load. Check your internet connection and reopen the app.';return}btn.disabled=true;btn.textContent='Generating…';status.textContent='Connecting to AI image service. Please wait…';out.innerHTML='';try{let test=$('imgMode').value==='test';let img=await puter.ai.txt2img(prompt,{aspect_ratio:$('imgRatio').value,test_mode:test});img.className='result-image';out.append(img);let save=document.createElement('button');save.className='btn secondary';save.textContent='Save to My Creations';save.onclick=()=>{saveGallery({type:'image',url:img.src,prompt});alert('Added to My Creations. Download it too, because preview links may expire.')};let dl=document.createElement('a');dl.className='btn ghost';dl.textContent='Download image';dl.href=img.src;dl.download='iconic-ai-image.png';dl.style.display='inline-block';dl.style.padding='11px 15px';dl.style.margin='6px';out.append(save,dl);status.textContent=test?'Sample test image returned. It is not based on your prompt.':'Image generated. Download it or save it to My Creations.'}catch(e){status.textContent='Could not generate: '+(e.message||String(e))+' — check sign-in, model availability and usage approval.'}finally{btn.disabled=false;btn.textContent='✦ Generate Image'}}
+async function generateVideo(){let prompt=$('vidPrompt').value.trim();if(!prompt){alert('Describe the video first.');return}let btn=$('genVideoBtn'),status=$('vidStatus'),out=$('vidResult');if(!window.puter||!puter.ai){status.textContent='AI service did not load. Check your internet connection.';return}btn.disabled=true;btn.textContent='Generating…';status.textContent='Requesting video generation. This can take several minutes…';out.innerHTML='';try{let test=$('vidMode').value==='test';let vid=await puter.ai.txt2vid(prompt,test);vid.className='result-video';vid.controls=true;vid.playsInline=true;out.append(vid);let save=document.createElement('button');save.className='btn secondary';save.textContent='Save to My Creations';save.onclick=()=>{saveGallery({type:'video',url:vid.src,prompt});alert('Added to My Creations. Download the clip too, because preview links may expire.')};let dl=document.createElement('a');dl.className='btn ghost';dl.textContent='Download video';dl.href=vid.src;dl.download='iconic-ai-video.mp4';dl.style.display='inline-block';dl.style.padding='11px 15px';dl.style.margin='6px';out.append(save,dl);status.textContent=test?'Sample video returned. It is not based on your prompt.':'Video generated. Download it or save it to My Creations.'}catch(e){status.textContent='Could not generate: '+(e.message||String(e))+' — video models may require sign-in, approval or paid usage.'}finally{btn.disabled=false;btn.textContent='▶ Generate Video'}}
+
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>

@@ -1,17 +1,18 @@
 {
   "name": "ICONIC CREATOR STUDIO",
-  "short_name": "ICONIC Studio",
+  "short_name": "ICONIC STUDIO",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0d0d0f",
-  "theme_color": "#111111",
-  "description": "Your personal creative workspace",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "description": "A personal creative studio for prompts, images, video planning, thumbnails, scripts and subtitles.",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

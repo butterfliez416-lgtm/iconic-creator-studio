@@ -1,26 +1,21 @@
-ICONIC CREATOR STUDIO — FIRST VERSION
+ICONIC CREATOR STUDIO — VERSION 2
 
-This is a mobile-friendly Progressive Web App (PWA) starter.
+This complete package contains:
+- index.html — main app
+- manifest.json — installable app settings
+- sw.js — service worker / app cache
+- icon.svg — app icon
+- README.txt — instructions
 
-WHAT WORKS NOW
-- AI prompt builder for image/video concepts
-- Thumbnail maker: upload an image, add text, export a 1280x720 PNG
-- Script/story workspace
-- Caption formatter with basic SRT export (timing is estimated, not speech-synced)
-- Photo/video preview
-- Local project saving and JSON backup/import
+UPDATE YOUR EXISTING GITHUB PAGES APP
+1. Extract this ZIP.
+2. Open your existing GitHub repository.
+3. Upload all five files from this folder to the repository root.
+4. Replace existing files when prompted.
+5. Commit changes to the main branch.
+6. Wait for GitHub Pages to publish, then refresh the app.
 
-IMPORTANT LIMITATIONS
-- This version does not itself generate AI images, AI video, music, or speech.
-- To add those features, we must connect external AI providers. Free services may impose quotas, and some require API keys or payment.
-- Projects are stored in the browser on this device. Export backups regularly.
-- A PWA must be hosted on an HTTPS website before Chrome can install it as an app.
+Keep the same repository and website address.
 
-HOW TO INSTALL ON ANDROID
-1. Upload the contents of this folder to a static HTTPS host (for example, a GitHub Pages site).
-2. Open the published HTTPS address in Chrome on your Android phone.
-3. Open Chrome menu (three dots) and choose "Install app" or "Add to Home screen".
-4. Confirm. ICONIC CREATOR STUDIO will appear on your phone.
-
-NEXT DEVELOPMENT STAGE
-Connect free/low-cost generation providers, then add real image/video generation, speech, audio tools, and a proper video timeline editor. Never put private API keys directly in public frontend code.
+AI PROVIDER NOTE
+AI generation may require provider sign-in or approval. Free access, models and quotas are controlled by the provider. Never publish a private API key in a public GitHub repository.
